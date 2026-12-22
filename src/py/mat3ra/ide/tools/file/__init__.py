@@ -11,6 +11,9 @@ def to_object_storage_input(cloud_file: dict) -> ObjectStorageIoSchema:
     Returns:
         ObjectStorageIoSchema: IO unit input item. The runner fetches it into the job's working directory under
             `basename`, which is what makes the user script's relative paths resolve.
+
+    Raises:
+        KeyError: If `cloud_file` lacks `key`, `provider`, `bucket` or `region`.
     """
     return ObjectStorageIoSchema.model_validate(
         {
